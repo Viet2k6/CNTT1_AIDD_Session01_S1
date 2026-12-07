@@ -8,4 +8,9 @@ function overdue(tasks, now) {
   const today = todayLocal(now);
   return tasks.filter(t => !t.done && t.due < today);
 }
-module.exports = { todayLocal, overdue };
+function searchByTitle(tasks, keyword) {
+  const query = String(keyword || '').trim().toLowerCase();
+  if (query === '') return tasks.slice();
+  return tasks.filter(t => t.title.toLowerCase().includes(query));
+}
+module.exports = { todayLocal, overdue, searchByTitle };
